@@ -1,0 +1,29 @@
+{
+  "raw_csv_path": "data/raw/HHS_Unaccompanied_Alien_Children_Program.csv",
+  "raw_csv_sha256": "9a0abf7ce771f7637b38c45654172af8e462ebf2b4f2ede9b38df5f3ddbc1a68",
+  "data_start_date": "2023-01-12",
+  "data_end_date": "2025-12-21",
+  "reported_rows": 720,
+  "calendar_days": 1075,
+  "code_version": "0.1.0",
+  "random_seed": 42,
+  "include_sensitivity": true,
+  "frozen_selections": {
+    "care_load": {
+      "1": "random_forest",
+      "7": "sarima",
+      "14": "sarima",
+      "28": "exp_smoothing"
+    },
+    "discharge_demand": {
+      "7": "sarima",
+      "14": "ma_14"
+    },
+    "net_pressure": {
+      "7": "sarima",
+      "14": "sarima"
+    }
+  },
+  "run_timestamp_utc": "2026-12-25T11:06:19Z",
+  "runtime_seconds": 902.92
+}

@@ -1,0 +1,9 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Intermediate processed files (reproduced by run_pipeline.py)
+data/processed/*
+!data/processed/.gitkeep

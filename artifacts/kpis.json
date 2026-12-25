@@ -1,0 +1,242 @@
+{
+  "data_end_date": "2025-12-21",
+  "holdout_start_date": "2025-09-01",
+  "baseline_flows_14d": {
+    "mean_transfers": 8.6,
+    "mean_discharges": 9.5
+  },
+  "latest_net_pressure_7d_label": "falling",
+  "frozen_selections": {
+    "care_load": {
+      "1": "random_forest",
+      "7": "sarima",
+      "14": "sarima",
+      "28": "exp_smoothing"
+    },
+    "discharge_demand": {
+      "7": "sarima",
+      "14": "ma_14"
+    },
+    "net_pressure": {
+      "7": "sarima",
+      "14": "sarima"
+    }
+  },
+  "selected_model_summary": [
+    {
+      "target": "care_load",
+      "horizon": 1,
+      "selected_model": "random_forest",
+      "wf_mae": 40.1687,
+      "wf_skill_vs_naive_pct": 27.9523,
+      "wf_coverage_80_pct": 91.25,
+      "holdout_mae": 4.0512,
+      "holdout_skill_vs_naive_pct": 15.819,
+      "holdout_coverage_80_pct": 100.0,
+      "holdout_coverage_95_pct": 100.0,
+      "stability_index": 0.0,
+      "monthly_stability_index": 0.1199,
+      "robustness_ratio": 0.1009,
+      "latest_point_forecast": 2484.1869
+    },
+    {
+      "target": "care_load",
+      "horizon": 7,
+      "selected_model": "sarima",
+      "wf_mae": 149.7837,
+      "wf_skill_vs_naive_pct": 24.7181,
+      "wf_coverage_80_pct": 96.15,
+      "holdout_mae": 19.3377,
+      "holdout_skill_vs_naive_pct": 41.2739,
+      "holdout_coverage_80_pct": 100.0,
+      "holdout_coverage_95_pct": 100.0,
+      "stability_index": 0.0,
+      "monthly_stability_index": 0.0004,
+      "robustness_ratio": 0.1291,
+      "latest_point_forecast": 2500.5336
+    },
+    {
+      "target": "care_load",
+      "horizon": 14,
+      "selected_model": "sarima",
+      "wf_mae": 297.6981,
+      "wf_skill_vs_naive_pct": 17.1264,
+      "wf_coverage_80_pct": 92.11,
+      "holdout_mae": 31.9511,
+      "holdout_skill_vs_naive_pct": 51.8697,
+      "holdout_coverage_80_pct": 100.0,
+      "holdout_coverage_95_pct": 100.0,
+      "stability_index": 0.0,
+      "monthly_stability_index": 0.1522,
+      "robustness_ratio": 0.1073,
+      "latest_point_forecast": 2518.9963
+    },
+    {
+      "target": "care_load",
+      "horizon": 28,
+      "selected_model": "exp_smoothing",
+      "wf_mae": 576.5791,
+      "wf_skill_vs_naive_pct": 1.7753,
+      "wf_coverage_80_pct": 87.5,
+      "holdout_mae": 84.5809,
+      "holdout_skill_vs_naive_pct": 31.4882,
+      "holdout_coverage_80_pct": 100.0,
+      "holdout_coverage_95_pct": 100.0,
+      "stability_index": 0.0,
+      "monthly_stability_index": 0.0743,
+      "robustness_ratio": 0.1467,
+      "latest_point_forecast": 2520.6752
+    },
+    {
+      "target": "discharge_demand",
+      "horizon": 7,
+      "selected_model": "sarima",
+      "wf_mae": 15.1085,
+      "wf_skill_vs_naive_pct": 24.263,
+      "wf_coverage_80_pct": 86.42,
+      "holdout_mae": 1.7506,
+      "holdout_skill_vs_naive_pct": 37.7762,
+      "holdout_coverage_80_pct": 100.0,
+      "holdout_coverage_95_pct": 100.0,
+      "stability_index": 0.0893,
+      "monthly_stability_index": 0.4142,
+      "robustness_ratio": 0.1159,
+      "latest_point_forecast": 13.2457
+    },
+    {
+      "target": "discharge_demand",
+      "horizon": 14,
+      "selected_model": "ma_14",
+      "wf_mae": 16.1494,
+      "wf_skill_vs_naive_pct": 20.1506,
+      "wf_coverage_80_pct": 81.01,
+      "holdout_mae": 1.5921,
+      "holdout_skill_vs_naive_pct": 44.2003,
+      "holdout_coverage_80_pct": 100.0,
+      "holdout_coverage_95_pct": 100.0,
+      "stability_index": 0.0,
+      "monthly_stability_index": 0.2744,
+      "robustness_ratio": 0.0986,
+      "latest_point_forecast": 9.5
+    },
+    {
+      "target": "net_pressure",
+      "horizon": 7,
+      "selected_model": "sarima",
+      "wf_mae": 24.1368,
+      "wf_skill_vs_naive_pct": 9.2681,
+      "wf_coverage_80_pct": 93.83,
+      "holdout_mae": 2.9727,
+      "holdout_skill_vs_naive_pct": 37.7667,
+      "holdout_coverage_80_pct": 100.0,
+      "holdout_coverage_95_pct": 100.0,
+      "stability_index": 0.0,
+      "monthly_stability_index": 0.2516,
+      "robustness_ratio": 0.1232,
+      "latest_point_forecast": -3.6585
+    },
+    {
+      "target": "net_pressure",
+      "horizon": 14,
+      "selected_model": "sarima",
+      "wf_mae": 27.1993,
+      "wf_skill_vs_naive_pct": 12.3303,
+      "wf_coverage_80_pct": 91.14,
+      "holdout_mae": 2.8839,
+      "holdout_skill_vs_naive_pct": 21.3825,
+      "holdout_coverage_80_pct": 100.0,
+      "holdout_coverage_95_pct": 100.0,
+      "stability_index": 0.0,
+      "monthly_stability_index": 0.2407,
+      "robustness_ratio": 0.106,
+      "latest_point_forecast": -3.6924
+    }
+  ],
+  "prd_success_criteria": {
+    "care_load_7d_beats_naive_by_10pct_holdout": true,
+    "care_load_14d_beats_naive_by_10pct_holdout": true,
+    "care_load_7d_80pct_coverage_in_75_85_holdout": false,
+    "care_load_14d_80pct_coverage_in_75_85_holdout": false
+  },
+  "illustrative_surge_lead_time_checks": [
+    {
+      "threshold": 2400.0,
+      "model": "sarima",
+      "event_count": 2,
+      "detected_count": 2,
+      "mean_lead_days": 25.5,
+      "median_lead_days": 25.5,
+      "indicative_only": true,
+      "events": [
+        {
+          "crossing_date": "2025-05-15",
+          "first_alert_date": "2025-04-21",
+          "horizon_days": 28,
+          "lead_days": 24
+        },
+        {
+          "crossing_date": "2025-11-30",
+          "first_alert_date": "2025-11-03",
+          "horizon_days": 28,
+          "lead_days": 27
+        }
+      ]
+    },
+    {
+      "threshold": 6200.0,
+      "model": "sarima",
+      "event_count": 2,
+      "detected_count": 2,
+      "mean_lead_days": 12.5,
+      "median_lead_days": 12.5,
+      "indicative_only": true,
+      "events": [
+        {
+          "crossing_date": "2024-08-28",
+          "first_alert_date": "2024-08-26",
+          "horizon_days": 28,
+          "lead_days": 2
+        },
+        {
+          "crossing_date": "2024-12-04",
+          "first_alert_date": "2024-11-11",
+          "horizon_days": 28,
+          "lead_days": 23
+        }
+      ]
+    },
+    {
+      "threshold": 7500.0,
+      "model": "sarima",
+      "event_count": 2,
+      "detected_count": 2,
+      "mean_lead_days": 13.0,
+      "median_lead_days": 13.0,
+      "indicative_only": true,
+      "events": [
+        {
+          "crossing_date": "2024-05-01",
+          "first_alert_date": "2024-04-29",
+          "horizon_days": 1,
+          "lead_days": 2
+        },
+        {
+          "crossing_date": "2024-05-30",
+          "first_alert_date": "2024-05-06",
+          "horizon_days": 28,
+          "lead_days": 24
+        }
+      ]
+    },
+    {
+      "threshold": 9000.0,
+      "model": "sarima",
+      "event_count": 0,
+      "detected_count": 0,
+      "mean_lead_days": null,
+      "median_lead_days": null,
+      "indicative_only": true,
+      "events": []
+    }
+  ]
+}

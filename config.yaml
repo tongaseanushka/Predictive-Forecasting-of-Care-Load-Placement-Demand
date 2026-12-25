@@ -1,0 +1,107 @@
+project:
+  name: "uac-forecast"
+  random_seed: 42
+
+paths:
+  raw_csv: "data/raw/HHS_Unaccompanied_Alien_Children_Program.csv"
+  processed_dir: "data/processed"
+  artifacts_dir: "artifacts"
+
+data:
+  date_column: "Date"
+  column_mapping:
+    Date: "date"
+    "Children apprehended and placed in CBP custody*": "cbp_intake"
+    "Children in CBP custody": "cbp_load"
+    "Children transferred out of CBP custody": "transfers"
+    "Children in HHS Care": "hhs_load"
+    "Children discharged from HHS Care": "discharges"
+  stock_columns:
+    - "cbp_load"
+    - "hhs_load"
+  flow_columns:
+    - "cbp_intake"
+    - "transfers"
+    - "discharges"
+  flow_reconciliation_tolerance: 5
+
+features:
+  lag_days: [0, 1, 7, 14]
+  rolling_windows: [7, 14]
+  gap_window_days: 7
+
+targets:
+  care_load:
+    column: "hhs_load"
+    horizons: [1, 7, 14, 28]
+  discharge_demand:
+    column: "discharges"
+    horizons: [7, 14]
+  net_pressure:
+    horizons: [7, 14]
+
+validation:
+  walk_forward_start: "2024-01-01"
+  step_days: 7
+  sensitivity_step_days: 3
+  holdout_start: "2025-09-01"
+  n_jobs: -1
+
+models:
+  moving_average:
+    windows: [7, 14]
+  sarima:
+    seasonal_period: 7
+    reselect_every_days: 56
+    maxiter: 35
+    order_grid:
+      - [1, 1, 0]
+      - [0, 1, 1]
+      - [1, 1, 1]
+    seasonal_order_grid:
+      - [0, 0, 0, 7]
+      - [1, 0, 0, 7]
+      - [0, 1, 1, 7]
+  exponential_smoothing:
+    trend: "add"
+    damped_trend: true
+    seasonal: null
+  random_forest:
+    n_estimators: 120
+    max_depth: 8
+    min_samples_leaf: 5
+    max_features: 1.0
+  gradient_boosting:
+    n_estimators: 150
+    learning_rate: 0.05
+    max_depth: 3
+    min_samples_leaf: 5
+    subsample: 0.8
+    max_features: 0.5
+
+intervals:
+  levels: [0.80, 0.95]
+
+warnings:
+  watch_probability: 0.10
+  alert_probability: 0.30
+  default_capacity_threshold: null
+
+scenarios:
+  min_pct: -50
+  max_pct: 100
+  default_pct: 0
+
+# Frozen before opening holdout (selected by lowest pre-holdout primary_7d MAE)
+frozen_selections:
+  care_load:
+    1: "random_forest"
+    7: "sarima"
+    14: "sarima"
+    28: "exp_smoothing"
+  discharge_demand:
+    7: "sarima"
+    14: "ma_14"
+  net_pressure:
+    7: "sarima"
+    14: "sarima"

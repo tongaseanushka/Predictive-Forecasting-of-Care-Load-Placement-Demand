@@ -1,0 +1,105 @@
+{
+  "total_raw_rows": 1170,
+  "blank_rows": 450,
+  "reported_rows": 720,
+  "duplicate_dates": 0,
+  "negative_value_rows": 0,
+  "discharges_gt_hhs_load_rows": 0,
+  "transfers_gt_cbp_load_count": 86,
+  "transfers_gt_cbp_load_by_year": {
+    "2023": 43,
+    "2024": 31,
+    "2025": 12
+  },
+  "transfers_gt_cbp_load_sample_dates": [
+    "2023-01-24",
+    "2023-01-25",
+    "2023-02-02",
+    "2023-02-22",
+    "2023-02-23",
+    "2023-03-01",
+    "2023-04-03",
+    "2023-04-25",
+    "2023-05-04",
+    "2023-05-17"
+  ],
+  "date_range": {
+    "start": "2023-01-12",
+    "end": "2025-12-21",
+    "calendar_days": 1075,
+    "reported_days": 720,
+    "missing_days": 355,
+    "reporting_coverage_pct": 66.98
+  },
+  "day_of_week_counts": {
+    "Tuesday": 149,
+    "Thursday": 147,
+    "Wednesday": 147,
+    "Monday": 145,
+    "Sunday": 130,
+    "Friday": 2
+  },
+  "inter_report_gap_days_distribution": {
+    "1": 558,
+    "2": 10,
+    "3": 122,
+    "4": 23,
+    "5": 3,
+    "6": 1,
+    "7": 1,
+    "10": 1
+  },
+  "hhs_load_overall": {
+    "min": 1972,
+    "max": 11516,
+    "last": 2484
+  },
+  "hhs_load_by_year": {
+    "2023": {
+      "reported_days": 230,
+      "min": 5679,
+      "mean": 8646.1,
+      "max": 11516
+    },
+    "2024": {
+      "reported_days": 251,
+      "min": 5664,
+      "mean": 7043.0,
+      "max": 10870
+    },
+    "2025": {
+      "reported_days": 239,
+      "min": 1972,
+      "mean": 2542.8,
+      "max": 6405
+    }
+  },
+  "flow_reconciliation": {
+    "tolerance_children": 5,
+    "total_consecutive_pairs": 558,
+    "overall_within_tolerance_share": 0.2993,
+    "by_year": {
+      "2023": {
+        "consecutive_pairs": 178,
+        "within_tolerance_count": 2,
+        "within_tolerance_share": 0.0112,
+        "mean_abs_discrepancy": 195.84,
+        "median_abs_discrepancy": 192.5
+      },
+      "2024": {
+        "consecutive_pairs": 197,
+        "within_tolerance_count": 34,
+        "within_tolerance_share": 0.1726,
+        "mean_abs_discrepancy": 30.9,
+        "median_abs_discrepancy": 19.0
+      },
+      "2025": {
+        "consecutive_pairs": 183,
+        "within_tolerance_count": 131,
+        "within_tolerance_share": 0.7158,
+        "mean_abs_discrepancy": 4.44,
+        "median_abs_discrepancy": 3.0
+      }
+    }
+  }
+}
